@@ -27,10 +27,10 @@ const int PIN_IR_CHEGADA_1 = 26;
 const int PIN_IR_CHEGADA_2 = 28;
 
 // Pinos dos LEDs
-const int PIN_LED_LARGADA_1 = 30;
-const int PIN_LED_LARGADA_2 = 31;
-const int PIN_LED_CHEGADA_1 = 34;
-const int PIN_LED_CHEGADA_2 = 35;
+const int PIN_LED_LARGADA_1 = 32;
+const int PIN_LED_LARGADA_2 = 34;
+const int PIN_LED_CHEGADA_1 = 32;
+const int PIN_LED_CHEGADA_2 = 34;
 
 // =========================================================================
 // CALIBRAÇÃO
