@@ -29,9 +29,8 @@ const int PIN_IR_CHEGADA_2 = 28;
 // Pinos dos LEDs
 const int PIN_LED_LARGADA_1 = 30;
 const int PIN_LED_LARGADA_2 = 31;
-const int PIN_LED_LARGADA_3 = 32;
-const int PIN_LED_VITORIA_1 = 34;
-const int PIN_LED_VITORIA_2 = 35;
+const int PIN_LED_CHEGADA_1 = 34;
+const int PIN_LED_CHEGADA_2 = 35;
 
 // =========================================================================
 // CALIBRAÇÃO
@@ -72,9 +71,8 @@ void setup() {
 
   pinMode(PIN_LED_LARGADA_1, OUTPUT);
   pinMode(PIN_LED_LARGADA_2, OUTPUT);
-  pinMode(PIN_LED_LARGADA_3, OUTPUT);
-  pinMode(PIN_LED_VITORIA_1, OUTPUT);
-  pinMode(PIN_LED_VITORIA_2, OUTPUT);
+  pinMode(PIN_LED_CHEGADA_1, OUTPUT);
+  pinMode(PIN_LED_CHEGADA_2, OUTPUT);
 
   lcd.init();
   lcd.backlight();
