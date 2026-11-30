@@ -21,17 +21,16 @@ const int PIN_BOTAO_1 = 22;
 const int PIN_BOTAO_2 = 24;
 
 // Pinos dos sensores
-const int PIN_IR_LARGADA_1 = 7;
-const int PIN_IR_LARGADA_2 = 38;
-const int PIN_IR_CHEGADA_1 = 42;
-const int PIN_IR_CHEGADA_2 = 40;
+const int PIN_IR_LARGADA_1 = 22;
+const int PIN_IR_LARGADA_2 = 24;
+const int PIN_IR_CHEGADA_1 = 26;
+const int PIN_IR_CHEGADA_2 = 28;
 
 // Pinos dos LEDs
 const int PIN_LED_LARGADA_1 = 30;
 const int PIN_LED_LARGADA_2 = 31;
-const int PIN_LED_LARGADA_3 = 32;
-const int PIN_LED_VITORIA_1 = 34;
-const int PIN_LED_VITORIA_2 = 35;
+const int PIN_LED_CHEGADA_1 = 34;
+const int PIN_LED_CHEGADA_2 = 35;
 
 // =========================================================================
 // CALIBRAÇÃO
