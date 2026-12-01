@@ -11,7 +11,6 @@ void ApagarLED(int pino) {
 void apagarTodosLEDs() {
   digitalWrite(PIN_LED_LARGADA_1, LOW);
   digitalWrite(PIN_LED_LARGADA_2, LOW);
-  digitalWrite(PIN_LED_LARGADA_3, LOW);
   digitalWrite(PIN_LED_VITORIA_1, LOW);
   digitalWrite(PIN_LED_VITORIA_2, LOW);
 }

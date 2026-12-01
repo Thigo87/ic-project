@@ -10,7 +10,7 @@ void voltarParaLargada() {
   while (!chegou1 || !chegou2) {
     // Cavalo 1
     if (!chegou1) {
-      if (!sensorAtivado(PIN_IR_LARGADA_1)) {
+      if (sensorAtivado(PIN_IR_LARGADA_1)) {
         chegou1 = true;
         desligarMotor1();
       } else {

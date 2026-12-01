@@ -17,31 +17,34 @@ Stepper motor1(PASSOS_VOLTA, M1_P1, M1_P2, M1_P3, M1_P4);
 Stepper motor2(PASSOS_VOLTA, M2_P1, M2_P2, M2_P3, M2_P4);
 
 // Pinos dos botões
-const int PIN_BOTAO_1 = 42;
-const int PIN_BOTAO_2 = 44;
+const int PIN_BOTAO_1 = 53;
+const int PIN_BOTAO_2 = 52;
 
 // Pinos dos sensores
-const int PIN_IR_LARGADA_1 = 22;
-const int PIN_IR_LARGADA_2 = 24;
-const int PIN_IR_CHEGADA_1 = 26;
-const int PIN_IR_CHEGADA_2 = 28;
+const int PIN_IR_LARGADA_1 = 47;
+const int PIN_IR_LARGADA_2 = 46;
+const int PIN_IR_CHEGADA_1 = 41;
+const int PIN_IR_CHEGADA_2 = 40;
 
 // Pinos dos LEDs
-const int PIN_LED_LARGADA_1 = 30;
-const int PIN_LED_LARGADA_2 = 31;
-const int PIN_LED_CHEGADA_1 = 34;
-const int PIN_LED_CHEGADA_2 = 35;
+const int PIN_LED_LARGADA_1 = 32;
+const int PIN_LED_LARGADA_2 = 34;
+const int PIN_LED_CHEGADA_1 = 32;
+const int PIN_LED_CHEGADA_2 = 34;
+const int PIN_LED_VITORIA_1 = 16;
+const int PIN_LED_VITORIA_2 = 17;
+
 
 // =========================================================================
 // CALIBRAÇÃO
 // =========================================================================
-const int  DIR_FRENTE_1      = 1;    // -1 para inverter
-const int  DIR_FRENTE_2      = 1;    // -1 para inverter
+const int  DIR_FRENTE_1      = 1;    
+const int  DIR_FRENTE_2      = 1;    
 const int  BOTAO_ATIVO       = LOW;
 const int  SENSOR_ATIVO      = LOW; 
-const int  VELOCIDADE_RPM    = 12;
-const long PASSOS_MAX_RODADA = 600;
-const long PASSOS_MIN_RODADA = 100;
+const int  VELOCIDADE_RPM    = 10;
+const long PASSOS_MAX_RODADA = 2500;
+const long PASSOS_MIN_RODADA = 500;
 
 // =========================================================================
 // VARIÁVEIS GLOBAIS
@@ -71,14 +74,14 @@ void setup() {
 
   pinMode(PIN_LED_LARGADA_1, OUTPUT);
   pinMode(PIN_LED_LARGADA_2, OUTPUT);
-  pinMode(PIN_LED_CHEGADA_1, OUTPUT);
-  pinMode(PIN_LED_CHEGADA_2, OUTPUT);
+  pinMode(PIN_LED_VITORIA_1, OUTPUT);
+  pinMode(PIN_LED_VITORIA_2, OUTPUT);
 
   lcd.init();
   lcd.backlight();
   displayLinha("   JoqueIno!    ", 0);
   displayLinha("  iniciando...  ", 1);
-  delay(500);
+  delay(5000);
 }
 
 void loop() {
@@ -86,11 +89,13 @@ void loop() {
     case 0: // Retorno
       voltarParaLargada();
       estadoAtual = 1;
+      delay(2000);
       break;
 
     case 1: // Esperando P1 e P2 confirmarem
       esperarJogadores();
       estadoAtual = 2;
+      delay(1000);
       break;
 
     case 2: // Semáforo
@@ -116,6 +121,7 @@ void loop() {
       comemorarVitoria(vencedor);
       vencedor = 0;
       estadoAtual = 0;
+      delay(5000);
       break;
   }
 }

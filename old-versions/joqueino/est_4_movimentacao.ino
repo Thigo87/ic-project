@@ -10,18 +10,18 @@ int moverCavalos() {
       if (sensorAtivado(PIN_IR_CHEGADA_1)) {
         cruzou1 = true;
         passosRodada1 = 0;
-        passosRodada2 = 0;    //Comente aqui para alternar a dinâmica de "conformação"
+        //passosRodada2 = 0;
         desligarMotor1();
-        desligarMotor2();     //Comente aqui para alternar a dinâmica de "conformação"
+        //desligarMotor2();
       } else {
         motor1.step(DIR_FRENTE_1);
         passosRodada1--;
         if (sensorAtivado(PIN_IR_CHEGADA_1)) {
           cruzou1 = true;
         passosRodada1 = 0;
-        passosRodada2 = 0;    //Comente aqui para alternar a dinâmica de "conformação"
+        //passosRodada2 = 0;
         desligarMotor1();
-        desligarMotor2();     //Comente aqui para alternar a dinâmica de "conformação"
+        //desligarMotor2()
         }
       }
     }
@@ -30,19 +30,19 @@ int moverCavalos() {
     if (passosRodada2 > 0) {
       if (sensorAtivado(PIN_IR_CHEGADA_2)) {
         cruzou2 = true;
-        passosRodada1 = 0;    //Comente aqui para alternar a dinâmica de "conformação"
+        //passosRodada1 = 0;
         passosRodada2 = 0;
-        desligarMotor1();     //Comente aqui para alternar a dinâmica de "conformação"
-        desligarMotor2();
+        //desligarMotor1();
+        desligarMotor2()
       } else {
         motor2.step(DIR_FRENTE_2);
         passosRodada2--;
         if (sensorAtivado(PIN_IR_CHEGADA_2)) {
           cruzou2 = true;
-        passosRodada1 = 0;    //Comente aqui para alternar a dinâmica de "conformação"
+        //passosRodada1 = 0;
         passosRodada2 = 0;
-        desligarMotor1();     //Comente aqui para alternar a dinâmica de "conformação"
-        desligarMotor2();
+        //desligarMotor1();
+        desligarMotor2()
         }
       }
     }
@@ -61,10 +61,6 @@ int moverCavalos() {
   desligarMotor1();
   desligarMotor2();
 
-  if (ganhador == 0) {
-    displayLinha("Prepare-se para ", 0);
-    displayLinha("proxima rodada", 1);
-    delay(3000); // Pausa rápida antes da próxima rodada
-    } 
+  if (ganhador == 0) {delay(1000);} // Pausa rápida antes da próxima rodada
   return ganhador;
 }

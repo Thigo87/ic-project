@@ -10,7 +10,6 @@ void semaforoLargada() {
   displayLinha("       2        ", 1);
   delay(1000);
 
-  LigarLED(PIN_LED_LARGADA_3);
   displayLinha("       1        ", 1);
   delay(1000);
 
