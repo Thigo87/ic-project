@@ -27,12 +27,9 @@ const int PIN_IR_CHEGADA_1 = 41;
 const int PIN_IR_CHEGADA_2 = 40;
 
 // Pinos dos LEDs
-const int PIN_LED_LARGADA_1 = 32;
-const int PIN_LED_LARGADA_2 = 34;
-const int PIN_LED_CHEGADA_1 = 32;
-const int PIN_LED_CHEGADA_2 = 34;
-const int PIN_LED_VITORIA_1 = 16;
-const int PIN_LED_VITORIA_2 = 17;
+
+const int PIN_LED_VITORIA_1 = 6;
+const int PIN_LED_VITORIA_2 = 7;
 
 
 // =========================================================================
@@ -42,7 +39,7 @@ const int  DIR_FRENTE_1      = 1;
 const int  DIR_FRENTE_2      = 1;    
 const int  BOTAO_ATIVO       = LOW;
 const int  SENSOR_ATIVO      = LOW; 
-const int  VELOCIDADE_RPM    = 10;
+const int  VELOCIDADE_RPM    = 7;
 const long PASSOS_MAX_RODADA = 2500;
 const long PASSOS_MIN_RODADA = 500;
 
@@ -53,6 +50,7 @@ int  estadoAtual   = 0;
 int  vencedor      = 0; // 0->ninguém; 1->P1; 2->P2; 3->empate
 long passosRodada1 = 0;
 long passosRodada2 = 0;
+long contadorDesistencia = 0;
 
 // =========================================================================
 // SETUP e LOOP
@@ -72,8 +70,6 @@ void setup() {
   pinMode(PIN_IR_CHEGADA_1, INPUT);
   pinMode(PIN_IR_CHEGADA_2, INPUT);
 
-  pinMode(PIN_LED_LARGADA_1, OUTPUT);
-  pinMode(PIN_LED_LARGADA_2, OUTPUT);
   pinMode(PIN_LED_VITORIA_1, OUTPUT);
   pinMode(PIN_LED_VITORIA_2, OUTPUT);
 
@@ -81,21 +77,22 @@ void setup() {
   lcd.backlight();
   displayLinha("   JoqueIno!    ", 0);
   displayLinha("  iniciando...  ", 1);
-  delay(5000);
+  delay(3000);
 }
 
 void loop() {
   switch (estadoAtual) {
     case 0: // Retorno
       voltarParaLargada();
+      contadorDesistencia = 0;
       estadoAtual = 1;
-      delay(2000);
+      delay(1200);
       break;
 
     case 1: // Esperando P1 e P2 confirmarem
       esperarJogadores();
       estadoAtual = 2;
-      delay(1000);
+      delay(800);
       break;
 
     case 2: // Semáforo
@@ -105,7 +102,14 @@ void loop() {
 
     case 3: // Rodada
       rodadaContagem();
-      estadoAtual = 4;
+      if (contadorDesistencia >= 3) {
+        estadoAtual = 0;
+        displayLinha("Fuga da partida", 0);
+        displayLinha("Retornando...", 1);
+        delay(2500);  
+      } else {
+        estadoAtual = 4;
+      }
       break;
 
     case 4: // Movimentanção + checagem de chegada
@@ -121,7 +125,7 @@ void loop() {
       comemorarVitoria(vencedor);
       vencedor = 0;
       estadoAtual = 0;
-      delay(5000);
+      delay(3500);
       break;
   }
 }

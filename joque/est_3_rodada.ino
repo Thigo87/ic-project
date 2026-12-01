@@ -1,7 +1,7 @@
 // ESTADO 3: Rodada - conta de "duracao" até 0, registra cliques e calcula os passos dos cavalos
 void rodadaContagem() {
   long duracao    = random(2500, 3500); // Entre 1.0s e 1.5s
-  long tempoTapar = random(500, 800);   // Tapa quando faltar entre 0.50s e 0.80s
+  long tempoTapar = random(600, 1500);   // Tapa quando faltar entre 0.60s e 1.50s (aleatorio)
   long alvoZero   = millis() + duracao;
   long ultimoLCD  = 0;
 
@@ -41,4 +41,8 @@ void rodadaContagem() {
 
   displayLinha("P1: " + resumo1, 0);
   displayLinha("P2: " + resumo2, 1);
+
+
+  if (!clicou1 && !clicou2) {contadorDesistencia++;}
+  else {contadorDesistencia = 0;}
 }
